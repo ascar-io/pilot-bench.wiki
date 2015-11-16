@@ -1,0 +1,15 @@
+Pilot is a tool that helps you run benchmarks to get accurate and meaningful results.
+
+# Tutorial
+
+* Using [libpilot](libpilot) to do quick and easy [measurement of device or file system's sustainable sequential write throughput](Performance measurement of a sequential write workload)
+* Using [pilot with dd](Pilot with dd) to measure the throughput of a raw device.
+* Using [pilot with filebench](Pilot with filebench) to run various workloads.
+* Using [libpilot](libpilot) to do quick and easy [performance measurement of a C++ function](Performance measurement of a C++ function)
+* Those who needs more flexibility can use the [libpilot](libpilot) library directly 
+
+# Other benchmark tools
+
+You can develop interface modules to make Pilot work with other benchmark tools. The modules can be developed using Python for convenience / fast prototype, or C++ for lower overhead and faster load time. You will need to implement the [hook functions](Hooks).
+
+Have fun!
