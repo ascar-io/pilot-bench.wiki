@@ -5,7 +5,7 @@ libpilot is a library with a C interface for accessing all functions of pilot.
 See [func_test_seq_write.cc](https://github.com/mlogic/pilot-bench/blob/master/lib/test/func_test_seq_write.cc) and [[Performance measurement of a C++ function|Performance measurement of a C++ function]] for samples.
 
 # Programming Interface #
-## Importing Results ##
+## Importing Existing Results ##
 
 You can import existing benchmark data into a libpilot session and analyze them using libpilot's analytical functions. Check out pilot_import_benchmark_results().
 
