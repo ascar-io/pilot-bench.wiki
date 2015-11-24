@@ -1,0 +1,57 @@
+# Supported OSes
+
+Our current roadmap is to support the latest versions of the popular flavors of UNIX/Linux (including Mac OS X) for release 1.0. Supporting Windows and other embedded systems is planned for release 3.0.
+
+Currently we support pilot on the following operating systems:
+
+1. Mac OS X Version 10.11 El Capitan
+2. Ubuntu 15.10 x86-64
+
+It should work on modern *nix systems that have a decent C++ compiler. Please edit this page and share your experience if you have test pilot on other systems.
+
+# Requirements
+
+Pilot requires a modern C++ compiler, CMake, and the boost C++ library. Doxygen, graphviz, and matplotlib are needed for building the documentation.
+
+It also uses gtest (Google Test) for running test cases. gtest will be automatically installed when you run ``make'' for the first time.
+
+Additionally, if you want to plot the results from some sample programs, you will need Python 2.* and matplotlib.
+
+# Set Up Your System
+
+## Ubuntu
+
+For Ubuntu, install the following packages:
+
+- sudo apt-get install git cmake libboost-all-dev g++ graphviz
+
+Optional packages: `doxygen python-matplotlib`
+
+## Mac OS X
+1.  For Mac, make sure you have the latest Xcode and command line development tools installed.
+2.  Install the required tools. If you are using [MacPort](https://www.macports.org/) you can install the following packages:
+
+- sudo port install cmake boost graphviz
+
+If you know how to install these tools using Homebrew or Fink please add the respective instructions here.
+
+The boost library from MacPort does not build some static libraries. So if you plan to build a statically linked pilot binary (e.g. for packaging and distributing to other Mac users), please install the boost C++ library from the source. The following steps are tested with [Boost 1.59.0](http://www.boost.org/users/history/version_1_59_0.html):
+
+1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
+2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix /path/to/install/boost`
+3.  `./b2 -j4 variant=release link=static install`
+
+# Building pilot-tool
+
+1. make build
+2. cd build
+3. cmake ..
+4. make
+5. make test (run all the test cases)
+
+You can add `-DCMAKE_BUILD_TYPE=Debug` to step 3 if you need to disable the
+compiler optimization for debugging purposes. The default build type is RelWithDebInfo, which enables both optimization and debug info.
+
+If you need to use a specific boost installation, add `-DBOOST_ROOT=/path/to/install/boost` to step 3.
+
+If you need to build statically linked libraries, which will not require libboost libraries, add `-DBoost_USE_STATIC_LIBS=ON` to step 3.
