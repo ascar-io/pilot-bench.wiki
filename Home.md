@@ -1,5 +1,9 @@
 Pilot is a tool that helps you run benchmarks to get accurate and meaningful results.
 
+# Installation
+
+See the [Requirements and Installation Instructions](Requirements and Installation Instructions) for details.
+
 # Tutorial
 
 * Using [libpilot](libpilot) to do quick and easy [measurement of device or file system's sustainable sequential write throughput](Performance measurement of a sequential write workload)
