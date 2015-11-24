@@ -1,3 +1,5 @@
+# What Pilot Is
+
 Pilot is a tool that helps you run benchmarks to get accurate and meaningful results.
 
 # Installation
