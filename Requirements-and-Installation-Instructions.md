@@ -11,7 +11,7 @@ It should work on modern *nix systems that have a decent C++ compiler. Please ed
 
 # Requirements
 
-Pilot requires a modern C++ compiler, CMake, and the boost C++ library. Doxygen, graphviz, and matplotlib are needed for building the documentation.
+Pilot requires a modern C++ compiler, CMake, ncurses, and the boost C++ library. Doxygen, graphviz, and matplotlib are needed for building the documentation.
 
 It also uses gtest (Google Test) for running test cases. gtest will be automatically installed when you run ``make'' for the first time.
 
@@ -23,7 +23,7 @@ Additionally, if you want to plot the results from some sample programs, you wil
 
 For Ubuntu, install the following packages:
 
-- sudo apt-get install git cmake libboost-all-dev g++ graphviz
+- sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev
 
 Optional packages: `doxygen python-matplotlib`
 
@@ -31,7 +31,7 @@ Optional packages: `doxygen python-matplotlib`
 1.  For Mac, make sure you have the latest Xcode and command line development tools installed.
 2.  Install the required tools. If you are using [MacPort](https://www.macports.org/) you can install the following packages:
 
-- sudo port install cmake boost graphviz
+- sudo port install cmake boost graphviz ncurses
 
 If you know how to install these tools using Homebrew or Fink please add the respective instructions here.
 
