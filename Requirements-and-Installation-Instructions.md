@@ -13,7 +13,7 @@ It should work on modern *nix systems that have a decent C++ compiler. Please ed
 
 Pilot requires a modern C++ compiler, CMake, ncurses, and the boost C++ library. Doxygen, graphviz, and matplotlib are needed for building the documentation.
 
-It also uses gtest (Google Test) for running test cases. gtest will be automatically installed when you run ``make'' for the first time.
+It also uses libcdk for the text UI and gtest (Google Test) for running test cases. Both libraries will be automatically installed when you run ``make'' for the first time.
 
 Additionally, if you want to plot the results from some sample programs, you will need Python 2.* and matplotlib.
 
