@@ -47,7 +47,14 @@ The boost library from MacPort does not build some static libraries. So if you p
 2. cd build
 3. cmake ..
 4. make
-5. make test (run all the test cases)
+
+And you can optionally run test cases:
+
+*  ctest -R unit_test (Only run unit tests, this should be fast)
+
+or
+
+*  make test (To run all the test cases. Some of the functional test cases may need a few minutes and a couple of GB disk space in /tmp)
 
 You can add `-DCMAKE_BUILD_TYPE=Debug` to step 3 if you need to disable the
 compiler optimization for debugging purposes. The default build type is RelWithDebInfo, which enables both optimization and debug info.
