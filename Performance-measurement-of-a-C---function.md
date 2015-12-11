@@ -1,4 +1,4 @@
-** The function on this page is planned, has not been implemented yet, and is subject to change. We welcome your inputs and comments. **
+**The function on this page is planned, has not been implemented yet, and is subject to change. We welcome your inputs and comments.**
 
 Programmers often need to do quick measurements of functions in their programs. Most of them are done in an ad hoc way and produce unreliable and irreproducible results. We can use libpilot to handle all the details so that you can get scientifically and reliable results easily, and you can also use libpilot to compare results.
 
