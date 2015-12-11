@@ -1,5 +1,7 @@
 **The function on this page is planned, has not been implemented yet, and is subject to change. We welcome your inputs and comments.**
 
+> Even though the samples in this page use C++, pilot fully supports pure C. Just change the few cout to printf and they should compile as a pure C program. 
+
 Programmers often need to do quick measurements of functions in their programs. Most of them are done in an ad hoc way and produce unreliable and irreproducible results. We can use libpilot to handle all the details so that you can get scientifically and reliable results easily, and you can also use libpilot to compare results.
 
 In the following sample we need to compare the performance of two hash functions. There are two methods to do this. Courtesy to [Daniel Lemire](http://lemire.me/blog/2015/10/22/faster-hashing-without-effort/) for the hash function samples.
