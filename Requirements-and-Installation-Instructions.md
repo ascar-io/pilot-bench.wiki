@@ -43,7 +43,7 @@ The boost library from MacPort does not build some static libraries. So if you p
 
 # Building pilot-tool
 
-1. make build
+1. mkdir build
 2. cd build
 3. cmake ..
 4. make
