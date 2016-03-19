@@ -14,5 +14,14 @@ The command after `--clean-up` will be executed between runs to do clean up jobs
 
 # Sample output
 
+    Pilot version xxx (Mar. 19, 2016)
+    Tasks: compare
+    Settings: min_sample_size 200, desired_p_value 0.05
+    [Command A][  1] duration 12.3271s
+    [Command B][  1] duration 11.2911s
+    [Command A][  1] duration 12.2181s
+    [Command B][  1] duration 13.8110s
+    Running command A: zpaq7.05 add /tmp/tmp_archive.zpaq /tmp/sample_input_files
+
 # What Pilot Does For You
  1. Bottleneck detection: make sure CPU is the bottleneck, not the disk
