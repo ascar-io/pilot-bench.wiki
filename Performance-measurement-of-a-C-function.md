@@ -45,6 +45,44 @@ int main() {
 ```
 
 # Method 2
+In method 1 we used a fixed work amount (500 loops). If we can let Pilot control the work amount, we can collect more samples in a shorter time. Also Pilot would be able to apply the WPS analysis to detect the warm-up and tear-down phases.
+
+```c++
+#include <libpilot.h>
+
+const int len = 10000;
+char val[len];
+int h1, h2;
+
+BENCHMARK(hash_func_one, work_amount) {
+    for (int loop = 0; loop != work_amount; ++loop)
+        for (int i = 0; i < len; i++)
+            h1 = 31 * h1 + val[i];
+}
+
+BENCHMARK(hash_func_two, work_amount) {
+    for (int loop = 0; loop != work_amount; ++loop)
+        for (int i; i + 3 < len; i += 4)
+            h2 = 31 * 31 * 31 * 31 * h2 
+               + 31 * 31 * 31 * val[i] 
+               + 31 * 31 * val[i + 1] 
+               + 31 * val[i + 2] 
+               + val[i + 3];
+}
+
+int main() {
+    // init val with some pseudo random data
+    for (int i = 0; i != len; ++i)
+        val[i] = (char)(i * 42);
+    pilot_run_benchmarks();
+    assert (h1 == h2);
+
+    pilot_comparison_t cmp_result = pilot_compare_workloads("hash_func_one", "hash_func_two");
+    std::cout << cmp_result << std::endl;
+}
+```
+
+# Method 3
 If you already have a complex program and cannot use libpilot as shown in Method 1. You can do the measurement by yourself and feed the results to libpilot, using it as an easy-to-use analysis tool.
 
 ```c++
