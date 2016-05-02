@@ -56,13 +56,15 @@ Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 
 3.  `./b2 -j4 variant=release link=static install`
 4.  `sudo ./b2 install`
 
+Optional packages: `doxygen valgrind`
+
 ## Ubuntu
 
 Install the following packages:
 
 - sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
 
-Optional packages: `doxygen python-matplotlib`
+Optional packages: `doxygen python-matplotlib valgrind`
 
 # Building pilot-tool
 
