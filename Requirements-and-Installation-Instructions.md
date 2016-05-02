@@ -30,14 +30,16 @@ If you know how to install these tools using Homebrew or Fink please add the res
 The boost library from MacPort does not build some static libraries. So if you plan to build a statically linked pilot binary (e.g. for packaging and distributing to other Mac users), please install the boost C++ library from the source. The following steps are tested with [Boost 1.59.0](http://www.boost.org/users/history/version_1_59_0.html):
 
 1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
-2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix /path/to/install/boost`
+2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix=/usr/local/`
 3.  `./b2 -j4 variant=release link=static install`
+4.  `sudo ./b2 install`
 
 # Red Hat Enterprise Linux / CentOS 7
 
-First enable the EPEL repository:
+First enable the EPEL repository and install basic packages:
 
 - yum install epel-release
+- yum install g++ graphviz ncurses-devel lua-devel readline-devel
 
 We need to install a recent version (3.x) of CMake. Go to https://cmake.org/download/ and download it. For instance:
 
@@ -46,9 +48,12 @@ We need to install a recent version (3.x) of CMake. Go to https://cmake.org/down
 
 After that you can add the binary of cmake to PATH to make it easier to run.
 
-Install the following packages:
+Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 1.53.0):
 
-- yum install boost g++ graphviz ncurses-devel lua-devel readline-devel
+1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
+2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix=/usr/local/`
+3.  `./b2 -j4 variant=release link=static install`
+4.  `sudo ./b2 install`
 
 ## Ubuntu
 
