@@ -19,14 +19,6 @@ Additionally, if you want to plot the results from some sample programs, you wil
 
 # Set Up Your System
 
-## Ubuntu
-
-For Ubuntu, install the following packages:
-
-- sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
-
-Optional packages: `doxygen python-matplotlib`
-
 ## Mac OS X
 1.  For Mac, make sure you have the latest Xcode and command line development tools installed.
 2.  Install the required tools. If you are using [MacPort](https://www.macports.org/) you can install the following packages:
@@ -40,6 +32,31 @@ The boost library from MacPort does not build some static libraries. So if you p
 1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
 2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix /path/to/install/boost`
 3.  `./b2 -j4 variant=release link=static install`
+
+# Red Hat Enterprise Linux / CentOS 7
+
+First enable the EPEL repository:
+
+- yum install epel-release
+
+We need to install a recent version (3.x) of CMake. Go to https://cmake.org/download/ and download it. For instance:
+
+- wget https://cmake.org/files/v3.5/cmake-3.5.2-Linux-x86_64.sh
+- bash cmake-3.5.2-Linux-x86_64.sh
+
+After that you can add the binary of cmake to PATH to make it easier to run.
+
+Install the following packages:
+
+- yum install boost g++ graphviz ncurses-devel lua-devel readline-devel
+
+## Ubuntu
+
+Install the following packages:
+
+- sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
+
+Optional packages: `doxygen python-matplotlib`
 
 # Building pilot-tool
 
