@@ -26,6 +26,8 @@ Additionally, if you want to plot the results from some sample programs, you wil
 
 - sudo port install cmake boost graphviz ncurses lua readline
 
+The following Python packages are not needed for the function of Pilot, but they are needed if you'd like to run the test and evaluation scripts in the lib/test directory: `numpy matplotlib`.
+
 If you know how to install these tools using Homebrew or Fink please add the respective instructions here.
 
 The boost library from MacPort does not build some static libraries. So if you plan to build a statically linked pilot binary (e.g. for packaging and distributing to other Mac users), please install the boost C++ library from the source. The following steps are tested with [Boost 1.59.0](http://www.boost.org/users/history/version_1_59_0.html):
@@ -56,7 +58,7 @@ Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 
 3.  `./b2 -j4 variant=release link=static install`
 4.  `sudo ./b2 install`
 
-Optional packages: `doxygen valgrind`
+Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen valgrind numpy python-matplotlib`
 
 ## Ubuntu
 
@@ -64,7 +66,7 @@ Install the following packages:
 
 - sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
 
-Optional packages: `doxygen python-matplotlib valgrind`
+Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen python-matplotlib valgrind python-numpy`
 
 # Building pilot-tool
 
