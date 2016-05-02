@@ -4,8 +4,9 @@ Our current roadmap is to support the latest versions of the popular flavors of 
 
 Currently we support pilot on the following operating systems:
 
-1. Mac OS X Version 10.11 El Capitan
+1. Mac OS X Version 10.11 El Capitan (Apple LLVM version 7.3.0 (clang-703.0.29))
 2. Ubuntu 15.10 x86-64
+3. Red Hat Enterprise Linux / CentOS 7 (gcc 4.8.5)
 
 It should work on modern *nix systems that have a decent C++ compiler. Please edit this page and share your experience if you have test pilot on other systems.
 
@@ -34,7 +35,7 @@ The boost library from MacPort does not build some static libraries. So if you p
 3.  `./b2 -j4 variant=release link=static install`
 4.  `sudo ./b2 install`
 
-# Red Hat Enterprise Linux / CentOS 7
+## Red Hat Enterprise Linux / CentOS 7
 
 First enable the EPEL repository and install basic packages:
 
