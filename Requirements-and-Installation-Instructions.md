@@ -2,10 +2,10 @@
 
 Our current roadmap is to support the latest versions of the popular flavors of UNIX/Linux (including Mac OS X) for release 1.0. Supporting Windows and other embedded systems is planned for release 3.0.
 
-Currently we support pilot on the following operating systems:
+Currently we support Pilot on the following operating systems:
 
 1. Mac OS X Version 10.11 El Capitan (Apple LLVM version 7.3.0 (clang-703.0.29))
-2. Ubuntu 15.10 x86-64
+2. Ubuntu 16.04 LTS x86-64 (gcc 5.3.1-14ubuntu2)
 3. Red Hat Enterprise Linux / CentOS 7 (gcc 4.8.5)
 
 It should work on modern *nix systems that have a decent C++ compiler. Please edit this page and share your experience if you have test pilot on other systems.
