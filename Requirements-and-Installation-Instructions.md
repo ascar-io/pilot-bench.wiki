@@ -42,7 +42,7 @@ The boost library from MacPort does not build some static libraries. So if you p
 First enable the EPEL repository and install basic packages:
 
 - yum install epel-release
-- yum install g++ graphviz ncurses-devel lua-devel readline-devel
+- yum install gcc-c++ graphviz ncurses-devel lua-devel readline-devel
 
 We need to install a recent version (3.x) of CMake. Go to https://cmake.org/download/ and download it. For instance:
 
