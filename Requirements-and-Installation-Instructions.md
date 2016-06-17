@@ -1,3 +1,6 @@
+**This page is for developers and is about compiling Pilot from source code. Users are recommended to use the precompiled packages instead.**
+
+
 # Supported OSes
 
 Our current roadmap is to support the latest versions of the popular flavors of UNIX/Linux (including Mac OS X) for release 1.0. Supporting Windows and other embedded systems is planned for release 3.0.
@@ -38,6 +41,10 @@ The boost library from MacPort does not build some static libraries. So if you p
 4.  `sudo ./b2 install`
 
 ## Red Hat Enterprise Linux / CentOS 7
+
+The easiest way is to use the included Ansible playbook to bootstrap the development environment. But please be warned that the Ansible playbook alters your system by installing RPM packages. It also installs specific versions of cmake and Boost to /opt, which may not be what you like. So the Ansible playbook is best for dedicated development hosts or Docker containers, and should be used with care in complex environments.
+
+The following is manual steps:
 
 First enable the EPEL repository and install basic packages:
 
