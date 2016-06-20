@@ -49,7 +49,7 @@ The following is manual steps:
 First enable the EPEL repository and install basic packages:
 
 - yum install epel-release
-- yum install gcc-c++ graphviz ncurses-devel lua-devel readline-devel
+- yum install gcc-c++ graphviz ncurses-devel lua-devel readline-devel patch
 
 We need to install a recent version (3.x) of CMake. Go to https://cmake.org/download/ and download it. For instance:
 
