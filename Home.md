@@ -8,10 +8,10 @@ See the [Requirements and Installation Instructions](Requirements and Installati
 
 # Tutorial
 
+* [performance measurement of a C function](Performance measurement of a C function)
 * Using [libpilot](libpilot) to do quick and easy [measurement of device or file system's sustainable sequential write throughput](Performance measurement of a sequential write workload)
 * Using [pilot with dd](Pilot with dd) to measure the throughput of a raw device.
 * Using [pilot with filebench](Pilot with filebench) to run various workloads.
-* Using [libpilot](libpilot) to do quick and easy [performance measurement of a C function](Performance measurement of a C function)
 * Those who needs more flexibility can use the [libpilot](libpilot) library directly 
 
 # Other benchmark tools
