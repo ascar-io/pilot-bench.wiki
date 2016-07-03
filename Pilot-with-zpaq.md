@@ -1,3 +1,5 @@
+# This page describes planned and unimplemented features.
+
 We have two versions of zpaq (7.05 and 7.07) and want to know if their performance is different.
 
 # Steps
