@@ -1,6 +1,6 @@
 # What Pilot Is
 
-Pilot is a tool that helps you run benchmarks to get accurate and meaningful results. Why do you need Pilot? Read [what Pilot can do for you](https://github.com/ascar-io/pilot-bench/wiki/Measuring-the-duration-of-running-C-functions#what-pilot-does-for-you).
+Pilot is a tool that helps you run benchmarks to get accurate and meaningful results. Why do you need Pilot? Read [what Pilot can do for you](https://github.com/ascar-io/pilot-bench/wiki/Measuring-the-duration-of-running-CPP-functions#what-pilot-does-for-you).
 
 # Installation
 
