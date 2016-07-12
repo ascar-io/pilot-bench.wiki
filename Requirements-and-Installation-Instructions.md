@@ -77,7 +77,7 @@ Install the following packages:
 
 Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen python-matplotlib valgrind python-numpy`
 
-# Building pilot-tool
+## Building Pilot
 
 1. mkdir build
 2. cd build
