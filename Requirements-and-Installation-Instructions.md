@@ -75,7 +75,7 @@ Install the following packages:
 
 - sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
 
-Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen python-matplotlib valgrind python-numpy`
+Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen python-matplotlib valgrind python-numpy`. You can also install `dh-make` if you need to build the deb package.
 
 ## Building Pilot
 
