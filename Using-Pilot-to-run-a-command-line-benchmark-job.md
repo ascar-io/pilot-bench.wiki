@@ -72,7 +72,7 @@ dd if=/dev/zero of=$OUTPUT_FILE bs=1m count=$IO_COUNT 2>&1 | \
 Then we can use Pilot's command line program ``bench`` to run it:
 
 ```bash
-bench run_program --pi "time,second,0,0,0.1" -- ./run_dd_extract_tp.sh IO_SIZE
+bench run_program --pi "throughput,MB/s,0,1,0.1" -- ./run_dd_extract_tp.sh IO_SIZE
 ```
 
 The option `--pi` specifies the information of the Performance Index we want to measure. The parameter is in this format:
