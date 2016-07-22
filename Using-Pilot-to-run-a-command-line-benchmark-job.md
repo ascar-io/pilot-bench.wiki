@@ -72,13 +72,13 @@ dd if=/dev/zero of=$OUTPUT_FILE bs=1m count=$IO_COUNT 2>&1 | \
 Then we can use Pilot's command line program ``bench`` to run it:
 
 ```bash
-bench run_program --pi "throughput,MB/s,0,1,0.1" -- ./run_dd_extract_tp.sh IO_SIZE
+bench run_program --pi "throughput,MB/s,0,1,1" -- ./run_dd_extract_tp.sh IO_SIZE
 ```
 
 The option `--pi` specifies the information of the Performance Index we want to measure. The parameter is in this format:
 
 ```
-Format:     name,unit,column,type,ci_percent:...
+Format:     name,unit,column,type,must_satisfy:...
 name:       name of the PI, can be empty
 unit:       unit of the PI, can be empty (the name and unit are used only for display
             purpose)
@@ -86,9 +86,9 @@ column:     the column of the PI in the csv output of the client program (0-base
 type:       0 - ordinary value (like time, bytes, etc.), 1 - ratio (like throughput,
             speed). Setting the correct type ensures Pilot uses the correct mean
             calculation method.
-ci_percent: the desired width of CI as the percent of mean. You can leave it empty, and
-            Pilot will still collect and do analysis, but won't take this PI as a stop
-            requirement (default to 0.05).
+must_satisfy: 1 - if this PI's CI must satisfy the requirement of CI width; 0 (or
+              missing) - record data only, no need to satisfy
+more than one PI's information can be separated by colon (:)
 ```
 
 You can run `./bench run_program --help` anytime to get this help information.
