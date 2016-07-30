@@ -1,10 +1,13 @@
+Measuring the duration of running C++ functions
+===============================================
+
 Programmers often need to do quick measurements of functions in their programs. Most of them are done in an ad hoc way and produce unreliable and irreproducible results. We can use libpilot to handle all the details so that you can get scientifically and reliable results easily and fast, and you can also use libpilot to compare results.
 
 All tutorials assume that you have already either installed a Pilot package or compiled it successfully from the source. Check [system requirements and installation instructions](Requirements and Installation Instructions) if you haven't done so.
 
 In the following sample we plan to measure the performance of a hash function (courtesy to [Daniel Lemire](http://lemire.me/blog/2015/10/22/faster-hashing-without-effort/) for the hash function code).
 
-# Sample 1: benchmark a hash function
+## Sample 1: benchmark a hash function
 We want to measure the duration of running the following hash function, which hashes a continuous memory region of 1 GB pseudo random data.
 
 ```C++
@@ -48,7 +51,7 @@ g++ -lpilot -o benchmark_hash benchmark_hash.cc
 
 Alternatively, just go to the ``example`` directory as shipped as part of the Pilot package or source code, and run ``./make.sh`` to compile all examples.
 
-# What Pilot Does For You
+## What Pilot Does For You
 
 In technical terms, Pilot's ``simple_runner`` runs the benchmark for as many times as needed to narrow down the result confidence interval (CI) to be within 10% of the sample mean. Reading on for explanation.
 
@@ -73,7 +76,7 @@ On a high level, Pilot does the following for you when measuring the duration of
 
 If you want to know more about these steps, please read the [Pilot paper](https://github.com/ascar-io/pilot-bench/releases/download/v0.1.0/pilot-mascots16-draft-2016-06-20.pdf).
 
-# Interpreting the benchmark output
+## Interpreting the benchmark output
 
 By default ``simple_runner()`` runs the benchmark workload and prints the log to stdout. You will see the log like the following:
 
@@ -133,8 +136,8 @@ Pilot will keep running the benchmark until the desired confidence interval and 
 
 The other log lines that we omitted should be self explanatory. If you have any questions feel free to join the [pilot-users](https://groups.google.com/forum/#!forum/pilot-users) mailing list and ask a question.
 
-# TROUBLESHOOTING
-## I get error "Running at max_work_amount_ still cannot meet round duration requirement. Please increase the max work amount upper limit."
+## Troubleshooting
+### I get error "Running at max_work_amount_ still cannot meet round duration requirement. Please increase the max work amount upper limit."
 
 Pilot has a builtin safety mechanism that checks that the benchmark rounds are not too short. The default short round threshold is one second. A very short benchmark round usually indicates that there is an error in the benchmark setup or running process, and very short rounds usually have very high overhead and cannot reflect the real property you want to benchmark.
 
