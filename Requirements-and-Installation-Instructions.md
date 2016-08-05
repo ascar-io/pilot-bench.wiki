@@ -66,7 +66,7 @@ The boost library from MacPort does not build some static libraries. So if you p
 
 1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
 2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix=/usr/local/`
-3.  `./b2 -j4 variant=release link=static install`
+3.  `./b2 -j4 variant=release link=static`
 4.  `sudo ./b2 install`
 
 #### Ubuntu
