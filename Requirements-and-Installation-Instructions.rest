@@ -19,14 +19,14 @@ Red Hat Enterprise Linux / CentOS 7
 -----------------------------------
 
 You can set up the development environment manually, using Vagrant, or
-using Ansible. `Using Ansible` is easy and fast. But please be warned that the Ansible playbook alters your system by installing RPM packages. It also installs latest version Boost to /opt, which may not be what you like. So the Ansible playbook is best for dedicated development hosts, virtual machines, or containers. It should be used with care in complex environments.
+using Ansible. `Using Ansible`_ is easy and fast. But please be warned that the Ansible playbook alters your system by installing RPM packages. It also installs latest version Boost to /opt, which may not be what you like. So the Ansible playbook is best for dedicated development hosts, virtual machines, or containers. It should be used with care in complex environments.
 
 If you don't have a dedicated host, you can easily develop or build Pilot in a VM :ref:`Using Vagrant`.
 
 Finally for best control, you can set up your development environment :any:`manually <Manually Setup>`, it is not hard either and can take about 30 minutes.
 
-Using Ansible
-^^^^^^^^^^^^^
+Ansible for CentOS 7
+^^^^^^^^^^^^^^^^^^^^
 
 To use Ansible, you should add your host to Ansible's `inventory`_ file and run:
 
