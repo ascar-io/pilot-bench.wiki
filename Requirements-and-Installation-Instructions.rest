@@ -60,24 +60,20 @@ After that you can just ``vagrant ssh`` into the VM and clone Pilot from source,
 Manually Setup Development Environment on CentOS 7
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-First enable the EPEL repository and install basic packages:
+First enable the EPEL and SCL repository, and install development tools:
 
-- yum install epel-release
-- yum install gcc-c++ graphviz ncurses-devel lua-devel readline-devel patch
+.. code-block:: bash
 
-We need to install a recent version (3.x) of CMake. Go to https://cmake.org/download/ and download it. For instance:
+   yum install epel-release centos-release-scl
+   yum install cmake3 gcc-c++ git graphviz ncurses-devel lua-devel readline-devel patch
 
-- wget https://cmake.org/files/v3.5/cmake-3.5.2-Linux-x86_64.sh
-- bash cmake-3.5.2-Linux-x86_64.sh
+Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 1.53.0). Download the latest Boost source and unpack it to, say, ``~/boost_1_61_0``.
 
-After that you can add the binary of cmake to PATH to make it easier to run.
+.. code-block:: bash
 
-Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 1.53.0):
-
-1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
-2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix=/usr/local/`
-3.  `./b2 -j4 variant=release link=static install`
-4.  `sudo ./b2 install`
+   cd ~/boost_1_61_0; ./bootstrap.sh --prefix=/usr/local/
+   ./b2 -j4 variant=release link=static install
+   sudo ./b2 install
 
 Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen valgrind numpy python-matplotlib`
 
