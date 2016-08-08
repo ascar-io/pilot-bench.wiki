@@ -19,14 +19,14 @@ Red Hat Enterprise Linux / CentOS 7
 -----------------------------------
 
 You can set up the development environment manually, using Vagrant, or
-using Ansible. `Using Ansible`_ is easy and fast. But please be warned that the Ansible playbook alters your system by installing RPM packages. It also installs latest version Boost to /opt, which may not be what you like. So the Ansible playbook is best for dedicated development hosts, virtual machines, or containers. It should be used with care in complex environments.
+using Ansible. `Using Ansible <Setup Your Development Environment Using Ansible on CentOS 7>`_ is easy and fast. But please be warned that the Ansible playbook alters your system by installing RPM packages. It also installs latest version Boost to /opt, which may not be what you like. So the Ansible playbook is best for dedicated development hosts, virtual machines, or containers. It should be used with care in complex environments.
 
-If you don't have a dedicated host, you can easily develop or build Pilot in a VM :ref:`Using Vagrant`.
+If you don't have a dedicated host, you can easily develop or build Pilot in a VM `using Vagrant <Setup Your Development Environment Using Vagrant on CentOS 7>`_.
 
-Finally for best control, you can set up your development environment :any:`manually <Manually Setup>`, it is not hard either and can take about 30 minutes.
+Finally for best control, you can set up your development environment `manually <Manually Setup Development Environment on CentOS 7>`_, it is not hard and shouldn't take more than 30 minutes.
 
-Ansible for CentOS 7
-^^^^^^^^^^^^^^^^^^^^
+Setup Your Development Environment Using Ansible on CentOS 7
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 To use Ansible, you should add your host to Ansible's `inventory`_ file and run:
 
@@ -40,13 +40,25 @@ Please refer to `Ansible's documentation`_ for Ansible-specific instructions.
 .. _inventory: https://docs.ansible.com/ansible/intro_inventory.html
 .. _Ansible's documentation: https://docs.ansible.com/ansible/intro.html
 
-Using Vagrant
-^^^^^^^^^^^^^
+Setup Your Development Environment Using Vagrant on CentOS 7
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+`Vagrant <https://www.vagrantup.com/docs/getting-started/>`_ is a good tool for quickly setting up a development environment in a virtual machine:
 
+.. code-block:: bash
 
-Manually Setup
-^^^^^^^^^^^^^^
+   cd build-env/centos7-x64
+   vagrant up
+
+Our Vagrantfile by default uses a large amount of memory
+and many CPUs (we use it for fast nightly build). Feel free to trim it down to meet your machine's
+configuration by tweaking the ``v.memory`` and ``v.cpus`` line in the
+Vagrantfile.
+
+After that you can just ``vagrant ssh`` into the VM and clone Pilot from source, install your tools, and do development or build.
+
+Manually Setup Development Environment on CentOS 7
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 First enable the EPEL repository and install basic packages:
 
