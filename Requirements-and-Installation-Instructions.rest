@@ -77,49 +77,65 @@ Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 
 
 Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen valgrind numpy python-matplotlib`
 
-#### Mac OS X
+Mac OS X
+--------
+
 1.  For Mac, make sure you have the latest Xcode and command line development tools installed.
-2.  Install the required tools. If you are using [MacPort](https://www.macports.org/) you can install the following packages:
+2.  Install the required tools. If you are using `MacPort <https://www.macports.org/>`_ you can install the following packages:
 
-- sudo port install cmake boost graphviz ncurses lua readline
+.. code-block:: bash
 
-The following Python packages are not needed for the function of Pilot, but they are needed if you'd like to run the test and evaluation scripts in the lib/test directory: `numpy matplotlib`.
+   sudo port install cmake boost graphviz ncurses lua readline
 
-If you know how to install these tools using Homebrew or Fink please add the respective instructions here.
+The following Python packages are not needed for the function of Pilot, but they are needed if you'd like to run the test and evaluation scripts in the lib/test directory: ``numpy matplotlib``.
 
-The boost library from MacPort does not build some static libraries. So if you plan to build a statically linked pilot binary (e.g. for packaging and distributing to other Mac users), please install the boost C++ library from the source. The following steps are tested with [Boost 1.59.0](http://www.boost.org/users/history/version_1_59_0.html):
+The Boost library from MacPort does not build some static libraries. So if you plan to build a statically linked pilot binary (e.g. for packaging and distributing to other Mac users), please install the boost C++ library from the source. The following steps are tested with [Boost 1.59.0](http://www.boost.org/users/history/version_1_59_0.html):
 
 1.  download the latest Boost source and unpack it to, say, `~/boost_1_59_0`
-2.  `cd ~/boost_1_59_0; ./bootstrap.sh --prefix=/usr/local/`
-3.  `./b2 -j4 variant=release link=static`
-4.  `sudo ./b2 install`
+2.  ``cd ~/boost_1_59_0; ./bootstrap.sh --prefix=/usr/local/``
+3.  ``./b2 -j4 variant=release link=static``
+4.  ``sudo ./b2 install``
 
-#### Ubuntu
+Ubuntu
+------
 
 Install the following packages:
 
-- sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
+.. code-block:: bash
+   
+   sudo apt-get install git cmake libboost-all-dev g++ graphviz libncurses5-dev liblua5.3-dev libreadline-dev
 
-Optional packages for compiling documentation, doing tests, and running evaluation scripts: `doxygen python-matplotlib valgrind python-numpy`. You can also install `dh-make` if you need to build the deb package.
+Optional packages for compiling documentation, doing tests, and running evaluation scripts: ``doxygen python-matplotlib valgrind python-numpy``. You can also install ``dh-make`` if you need to build the deb package.
 
-## Building Pilot
+Building Pilot
+==============
 
-1. mkdir build
-2. cd build
-3. cmake ..
-4. make
+.. code-block:: bash
 
-And you can optionally run test cases:
+   mkdir build
+   cd build
+   cmake ..
+   make
 
-*  ctest -R unit_test (Only run unit tests, this should be fast)
+And you can run test cases:
 
-or
+.. code-block:: bash
 
-*  make test (To run all the test cases. Some of the functional test cases may need a few minutes and a couple of GB disk space in /tmp)
+   ctest -R unit_test
 
-You can add `-DCMAKE_BUILD_TYPE=Debug` to step 3 if you need to disable the
+The above command only runs unit tests and should be fast.
+
+or run all test cases:
+
+.. code-block:: bash
+
+   make test
+
+Some of the lengthy functional test cases need a few minutes and a couple of GB disk space in ``/tmp``.
+
+You can add ``-DCMAKE_BUILD_TYPE=Debug`` to step 3 if you need to disable the
 compiler optimization for debugging purposes. The default build type is RelWithDebInfo, which enables both optimization and debug info.
 
-If you need to use a specific boost installation, add `-DBOOST_ROOT=/path/to/install/boost` to step 3.
+If you need to use a specific boost installation, add ``-DBOOST_ROOT=/path/to/install/boost`` to step 3.
 
-If you need to build statically linked libraries, which will not require libboost libraries, add `-DBoost_USE_STATIC_LIBS=ON` to step 3.
+If you need to build statically linked libraries, which will not require libboost libraries, add ``-DBoost_USE_STATIC_LIBS=ON`` to step 3.
