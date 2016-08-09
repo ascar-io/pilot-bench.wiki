@@ -65,7 +65,7 @@ First enable the EPEL and SCL repository, and install development tools:
 .. code-block:: bash
 
    yum install epel-release centos-release-scl
-   yum install cmake3 gcc-c++ git graphviz ncurses-devel lua-devel readline-devel patch
+   yum install bc cmake3 gcc-c++ git graphviz ncurses-devel lua-devel readline-devel patch
 
 Next we need to install a recent version of Boost (RHEL7 shipped with old Boost 1.53.0). Download the latest Boost source and unpack it to, say, ``~/boost_1_61_0``.
 
