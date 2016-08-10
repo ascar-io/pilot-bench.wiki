@@ -136,6 +136,10 @@ Pilot will keep running the benchmark until the desired confidence interval and 
 
 The other log lines that we omitted should be self explanatory. If you have any questions feel free to join the [pilot-users](https://groups.google.com/forum/#!forum/pilot-users) mailing list and ask a question.
 
+## Sample 2: benchmarking write throughput
+
+This is a complete sample. Please take a look at: https://github.com/ascar-io/pilot-bench/blob/master/lib/test/func_test_seq_write.cc
+
 ## Troubleshooting
 ### I get error "Running at max_work_amount_ still cannot meet round duration requirement. Please increase the max work amount upper limit."
 
