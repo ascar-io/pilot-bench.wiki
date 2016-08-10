@@ -138,7 +138,13 @@ The other log lines that we omitted should be self explanatory. If you have any 
 
 ## Sample 2: benchmarking write throughput
 
-This is a complete sample. Please take a look at: https://github.com/ascar-io/pilot-bench/blob/master/lib/test/func_test_seq_write.cc
+This is a more complex and complete sample: https://github.com/ascar-io/pilot-bench/blob/master/lib/test/func_test_seq_write.cc. It
+is a sample workload that does sequential I/O to an output file you
+specify.  It uses libpilot to scientifically measure the sequential
+write I/O throughput. Run "func_test_seq_write" (you can find it in `/usr/share/pilot/examples/using_api` after [installing](https://docs.ascar.io/install.html) the official package, or in `build/lib` when you build from source) without an option to get the help. You can plot its
+result csv to a line graph by using
+`lib/test/plot_seq_write_throughput.py` from the source code. Make sure you have Python 2.*
+and matplotlib installed correctly.
 
 ## Troubleshooting
 ### I get error "Running at max_work_amount_ still cannot meet round duration requirement. Please increase the max work amount upper limit."
