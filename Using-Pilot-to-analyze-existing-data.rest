@@ -1,0 +1,41 @@
+Using Pilot to analyze existing data
+************************************
+
+Existing experiment data can be easily analyzed using the ``analyze`` command of Pilot.
+
+Basic Command
+#############
+
+You can just pipe your data into Pilot. Say you have existing test data in file `unit_test_analyze_input.csv <https://github.com/ascar-io/pilot-bench/blob/master/cli/test/unit_test_analyze_input.csv>`_ (sample in the `cli/test <https://github.com/ascar-io/pilot-bench/blob/master/cli/test/>`_ directory of the Pilot source code) with one sample per line, you can do
+
+.. code-block:: bash
+
+   pilot analyze unit_test_analyze_input.csv
+
+or pipe the data in through a pipe
+
+.. code-block:: bash
+
+   cat | pilot analyze -
+
+(the ending ``-`` option tells Pilot to read data from stdin)
+
+The output would be like:
+
+.. code-block::
+
+    1:[2016-08-16 10:34:45] <info> Preset mode activated: quick
+    2:[2016-08-16 10:34:45] <info> Setting the limit of autocorrelation coefficient to 0.8
+    sample_size 48
+    mean 1.756458
+    optimal_subsession_size 1
+    CI 0.157416
+    variance 0.073474
+    subsession_autocorrelation_coefficient 0.636556 
+
+
+To get help on using the ``analyze`` command, run:
+
+.. code-block:: bash
+
+   pilot analyze --help
