@@ -10,9 +10,10 @@ See the [Requirements and Installation Instructions](Requirements and Installati
 
 * [Measuring the duration of running C++ functions](Measuring the duration of running CPP functions).
 * [Using Pilot to run a command-line benchmark job](Using Pilot to run a command-line benchmark job), such as using dd to measure the I/O throughput.
+* [Using Pilot to analyze existing data](Using Pilot to analyze existing data)
 * Using [libpilot](libpilot) to do quick and easy [measurement of device or file system's sustainable sequential write throughput](Performance measurement of a sequential write workload)
-* Using [pilot with filebench](Pilot with filebench) to run various workloads.
-* Those who needs more flexibility can use the [libpilot](libpilot) library directly 
+* Using [pilot with filebench](Pilot with filebench) to run various workloads (under construction).
+* Those who needs more flexibility can use the [libpilot](libpilot) library directly.
 
 # Other benchmark tools
 
