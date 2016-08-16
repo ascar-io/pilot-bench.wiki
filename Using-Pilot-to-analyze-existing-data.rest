@@ -22,7 +22,7 @@ or pipe the data in through a pipe
 
 The output would be like:
 
-.. code-block::
+.. code-block:: none
 
     1:[2016-08-16 10:34:45] <info> Preset mode activated: quick
     2:[2016-08-16 10:34:45] <info> Setting the limit of autocorrelation coefficient to 0.8
